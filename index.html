@@ -46,6 +46,7 @@ details summary{cursor:pointer;font-weight:700;padding:6px 0}
 <nav id="nav"></nav>
 <div id="toast"></div>
 <datalist id="dl_drv"></datalist>
+<div id="gbanner" style="display:none;margin:0 10px 10px;max-width:1080px"><div class="amber">Not connected to her Google Sheet yet. <button class="b sm" id="gb_go">Connect it</button></div></div>
 <main>
 
 <!-- ============ SEARCH / TRIAGE ============ -->
@@ -115,7 +116,7 @@ details summary{cursor:pointer;font-weight:700;padding:6px 0}
 <button class="b s" id="t_copyall">Copy all rows for Google Sheets</button>
 <button class="b s" id="t_csv">Export CSV</button>
 <div class="mut">Same columns as your Google Sheet. Paste the copied rows into the first empty row. Click “Copy row” on one load to add just that one.</div>
-<div class="card" id="t_syncbar"><b>Google Sheet</b> <span id="t_sync" class="mut"></span><br>
+<div class="card" id="t_syncbar"><h3>Google Sheet</h3><label>Paste her Google Sheet link here<input id="t_url" placeholder="https://docs.google.com/spreadsheets/d/..."></label><button class="b sm" id="t_connect">Connect and pull</button> <span id="t_sync" class="mut"></span><br><div class="mut">The sheet must be shared as “Anyone with the link” (Viewer). Optional two-way sync is in Settings.</div>
 <button class="b s sm" id="t_pull">Pull from sheet</button><button class="b sm" id="t_push">Send changes to sheet</button><a class="b s sm" id="t_open" target="_blank" rel="noopener" style="display:none">Open sheet</a></div>
 <div class="scroll"><table id="t_tbl"></table></div></div>
 </section>
@@ -168,8 +169,6 @@ details summary{cursor:pointer;font-weight:700;padding:6px 0}
 
 <!-- ============ SETTINGS ============ -->
 <section id="t-settings">
-<div class="card"><h2>Settings</h2><div class="grid" id="s_form"></div>
-<p class="mut">These are starting guesses. Replace them with your own fuel records after 2–3 weeks.</p></div>
 <div class="card"><h3>Google Sheet connection</h3>
 <label>Google Sheet link<input id="g_url" placeholder="https://docs.google.com/spreadsheets/d/..."></label>
 <div class="mut">Step 1 (reading): in Google Sheets click Share, then General access, then “Anyone with the link”, then Viewer. Paste the link above and the tracker fills in from her sheet by matching the column names. To use a specific tab, open that tab first so the link ends in <code>gid=…</code>.</div>
@@ -183,6 +182,8 @@ details summary{cursor:pointer;font-weight:700;padding:6px 0}
 <label style="margin-top:8px"><input type="checkbox" id="g_calc">Also write Rate Per Mile, Dispatcher Fee and Carrier Pay (leave off if her sheet calculates them)</label>
 <button class="b s" id="g_test">Test connection</button></details>
 <div id="g_status" class="mut"></div></div>
+<div class="card"><h2>Settings</h2><div class="grid" id="s_form"></div>
+<p class="mut">These are starting guesses. Replace them with your own fuel records after 2–3 weeks.</p></div>
 <div class="card"><h3>Data</h3>
 <button class="b" id="s_exj">Export JSON</button>
 <button class="b s" id="s_imp">Import JSON</button><input type="file" id="s_file" accept=".json,application/json" style="display:none">
@@ -599,14 +600,19 @@ function pushSheet(quiet){var ids=sheetCfg(),url=S().scriptUrl;
    .catch(function(e){gStatus('Could not send to the sheet: '+e.message+'. Changes are kept here and will be retried.',true);if(!quiet)toast('Send failed');return false})}
 var pushTimer=null;
 function autoPush(){renderSync();if(!S().scriptUrl)return;clearTimeout(pushTimer);pushTimer=setTimeout(function(){pushSheet(true)},800)}
-function renderSync(){var n=DB.loads.filter(function(l){return l.dirty&&l.loadId}).length,noid=DB.loads.filter(function(l){return l.dirty&&!l.loadId}).length,ids=sheetCfg(),t=$('t_sync');
-  if(!ids){t.textContent='Not connected. Paste her sheet link in Settings.';$('t_open').style.display='none';return}
+function renderSync(){$('gbanner').style.display=sheetCfg()?'none':'block';var n=DB.loads.filter(function(l){return l.dirty&&l.loadId}).length,noid=DB.loads.filter(function(l){return l.dirty&&!l.loadId}).length,ids=sheetCfg(),t=$('t_sync');
+  if(!ids){t.textContent='Not connected yet.';$('t_open').style.display='none';return}
   var a=$('t_open');a.style.display='';a.href=S().sheetUrl;
   t.textContent=(DB.ui.lastPull?'Last pulled '+new Date(DB.ui.lastPull).toLocaleTimeString()+'. ':'')+(S().scriptUrl?n+' change(s) waiting to send':'Sending back to the sheet is not set up (optional)')+(noid?' · '+noid+' need a Load ID before they can be sent':'')+'.'}
 $('t_pull').onclick=function(){pullSheet(false)};$('t_push').onclick=function(){pushSheet(false)};
 function scriptText(){if(!S().gToken){S().gToken=uid()+uid();save()}return $('gs_tpl').textContent.trim().replace('__TOKEN__',S().gToken).replace('__ALIASES__',JSON.stringify(scriptAliases()))}
-function renderG(){$('g_url').value=S().sheetUrl;$('g_script_url').value=S().scriptUrl;$('g_calc').checked=!!S().sendCalc;$('g_script').textContent=scriptText()}
-$('g_url').addEventListener('change',function(){DB.settings.sheetUrl=this.value.trim();save();renderSync();if(sheetCfg())pullSheet(false);else gStatus(this.value?'That does not look like a Google Sheets link.':'',!!this.value)});
+function renderG(){$('g_url').value=$('t_url').value=S().sheetUrl;$('g_script_url').value=S().scriptUrl;$('g_calc').checked=!!S().sendCalc;$('g_script').textContent=scriptText()}
+function setSheetUrl(v){DB.settings.sheetUrl=v.trim();save();$('g_url').value=$('t_url').value=DB.settings.sheetUrl;renderSync();
+  if(sheetCfg())pullSheet(false);else if(v.trim()){gStatus('That does not look like a Google Sheets link.',true);toast('Not a Google Sheets link')}}
+$('g_url').addEventListener('change',function(){setSheetUrl(this.value)});
+$('t_url').addEventListener('change',function(){setSheetUrl(this.value)});
+$('t_connect').onclick=function(){setSheetUrl($('t_url').value)};
+$('gb_go').onclick=function(){showTab('tracker');$('t_url').focus()};
 $('g_script_url').addEventListener('change',function(){DB.settings.scriptUrl=this.value.trim();save();renderSync()});
 $('g_calc').onchange=function(){DB.settings.sendCalc=this.checked;save()};
 $('g_copy').onclick=function(){copy(scriptText())};
@@ -709,7 +715,7 @@ $('s_reset').onclick=function(){if(this.getAttribute('data-c')){DB.settings=Obje
 // TODO: Gmail labels + rate con / BOL PDF signing (needs a PDF library and Google OAuth; out of scope for a no-dependency single file)
 /* ======================= INIT ======================= */
 function init(){var s=S();$('c_diesel').value=s.diesel;$('c_weight').value=$('c_weight').value||'';$('q_rate').value=s.target;$('q_base').value=s.fscBase;$('q_diesel').value=s.diesel;
-  renderSettings();renderG();renderCheck();renderQuote();fillTracker({});showTab(DB.ui.tab||'search');if(sheetCfg())pullSheet(true)}
+  renderSettings();renderG();renderSync();renderCheck();renderQuote();fillTracker({});showTab(DB.ui.tab||'search');if(sheetCfg())pullSheet(true)}
 load();init();
 </script>
 </body>
