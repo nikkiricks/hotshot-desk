@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hot Shot Load &amp; Quote Desk</title>
+<title>Hot Shot Dispatch Desk</title>
 <style>
 :root{--bg:#f4f5f7;--card:#fff;--fg:#1b1f24;--mut:#5b6572;--bd:#d5d9df;--ac:#1f5fbf;--g:#157a3b;--gb:#dff5e6;--a:#8a5a00;--ab:#fff0cc;--r:#b3261e;--rb:#fde3e1}
 @media(prefers-color-scheme:dark){:root{--bg:#14171b;--card:#1e2328;--fg:#eceff3;--mut:#9aa5b1;--bd:#38404a;--ac:#6ea8ff;--g:#6fdc95;--gb:#14361f;--a:#ffd36b;--ab:#3d3010;--r:#ff8a80;--rb:#401a17}}
@@ -14,39 +14,76 @@ nav{display:flex;gap:4px;padding:0 10px;flex-wrap:wrap}
 nav button{flex:1;min-width:0;padding:12px 8px;border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:8px;font-size:15px;cursor:pointer}
 nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
 @media(max-width:700px){nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--bd);padding:6px;flex-wrap:nowrap;z-index:9}nav button{font-size:11px;padding:10px 2px;min-height:48px}}
-main{max-width:900px;margin:10px auto;padding:0 10px}
+main{max-width:1100px;margin:10px auto;padding:0 10px}
 section{display:none}section.on{display:block}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px;margin-bottom:12px}
 h2{margin:4px 0 10px;font-size:18px}h3{margin:0 0 8px;font-size:16px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 label{display:block;font-size:13px;color:var(--mut)}
-input,select,textarea{width:100%;min-height:44px;padding:8px;font-size:16px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--fg);margin-top:2px}
+input,select,textarea{width:100%;min-height:44px;padding:8px;font-size:16px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--fg);margin-top:2px;font-family:inherit}
 input[type=checkbox]{width:auto;min-height:0;transform:scale(1.4);margin-right:8px}
-button.b{min-height:44px;padding:8px 14px;border:1px solid var(--ac);background:var(--ac);color:#fff;border-radius:8px;font-size:15px;cursor:pointer;margin:4px 4px 4px 0}
-button.b.s{background:transparent;color:var(--ac)}button.b.d{background:var(--r);border-color:var(--r);color:#fff}
+button.b,a.b{display:inline-block;min-height:44px;padding:10px 14px;border:1px solid var(--ac);background:var(--ac);color:#fff;border-radius:8px;font-size:15px;cursor:pointer;margin:4px 4px 4px 0;text-decoration:none;line-height:1.2}
+button.b.s,a.b.s{background:transparent;color:var(--ac)}button.b.d{background:var(--r);border-color:var(--r);color:#fff}
+button.b.sm,a.b.sm{min-height:34px;padding:4px 9px;font-size:13px;margin:2px 2px 2px 0}
 .big{font-size:44px;font-weight:800;line-height:1.1}
 .badge{display:inline-block;padding:8px 16px;border-radius:8px;font-size:26px;font-weight:800}
-.Take{background:var(--gb);color:var(--g)}.Counter{background:var(--ab);color:var(--a)}.Pass{background:var(--rb);color:var(--r)}
-.red{background:var(--rb);color:var(--r);padding:8px;border-radius:8px}.amber{background:var(--ab);color:var(--a);padding:8px;border-radius:8px}.ok{color:var(--g)}
+.pill{display:inline-block;padding:2px 8px;border-radius:12px;font-size:12px;font-weight:700;white-space:nowrap}
+.Take,.p-Take{background:var(--gb);color:var(--g)}.Counter,.p-Counter{background:var(--ab);color:var(--a)}.Pass,.p-Pass{background:var(--rb);color:var(--r)}.p-No{background:var(--bd);color:var(--fg)}
+.red{background:var(--rb);color:var(--r);padding:8px;border-radius:8px}.amber{background:var(--ab);color:var(--a);padding:8px;border-radius:8px}.ok{color:var(--g)}.bad{color:var(--r)}
 .mut{color:var(--mut);font-size:13px}.stat{font-size:22px;font-weight:700}
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:6px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}
-th.sort{cursor:pointer;color:var(--ac)}tr.best td{background:var(--gb)}td.slow{color:var(--r);font-weight:700}
+th.sort{cursor:pointer;color:var(--ac)}tr.dim td{opacity:.55}td.slow{color:var(--r);font-weight:700}
 .scroll{overflow-x:auto}
-pre{white-space:pre-wrap;background:var(--bg);padding:10px;border-radius:8px;border:1px solid var(--bd)}
+pre{white-space:pre-wrap;background:var(--bg);padding:10px;border-radius:8px;border:1px solid var(--bd);margin:6px 0}
 #quote{background:#fff;color:#000;border:1px solid #999;padding:16px;border-radius:6px}
 #toast{position:fixed;top:10px;right:10px;background:var(--ac);color:#fff;padding:8px 14px;border-radius:8px;display:none;z-index:99}
+details summary{cursor:pointer;font-weight:700;padding:6px 0}
 @media print{body *{visibility:hidden}#quote,#quote *{visibility:visible}#quote{position:absolute;left:0;top:0;width:100%;border:0}}
 </style>
 </head>
 <body>
-<header>🚚 Hot Shot Load &amp; Quote Desk</header>
+<header>🚚 Hot Shot Dispatch Desk</header>
 <nav id="nav"></nav>
 <div id="toast"></div>
+<datalist id="dl_drv"></datalist>
 <main>
 
+<!-- ============ SEARCH / TRIAGE ============ -->
+<section id="t-search">
+<div class="card"><h2>1. Today's search</h2>
+<div class="grid">
+<label>Equipment<input id="x_equip"></label>
+<label>Load weight (lb)<input id="x_weight" type="number" inputmode="decimal"></label>
+<label>Pickup date<input id="x_pickup" type="date"></label>
+<label>Diesel $/gal<input id="x_diesel" type="number" step="0.01" inputmode="decimal"></label>
+</div>
+<div class="mut">Pass under <b id="x_floor"></b>/mi after deadhead · target <b id="x_target"></b>/mi. Change both in Settings.</div></div>
+
+<div class="card"><h3>2. Paste results from DAT / Truckstop</h3>
+<textarea id="x_paste" rows="6" placeholder="On the load board, select the results list, copy, and paste here. Works with a copied table that has a header row, or with one load per block. Review the rows after parsing."></textarea>
+<button class="b" id="x_parse">Parse and add rows</button>
+<details><summary>Or add one load by hand</summary><div class="grid">
+<label>Origin<input id="m_origin"></label><label>Destination<input id="m_dest"></label>
+<label>Deadhead mi<input id="m_dead" type="number"></label><label>Loaded mi<input id="m_loaded" type="number"></label>
+<label>Pay $ (blank = none posted)<input id="m_pay" type="number"></label><label>Broker<input id="m_broker"></label>
+<label>MC #<input id="m_mc"></label><label>Phone<input id="m_phone" type="tel"></label><label>Email<input id="m_email" type="email"></label>
+</div><button class="b s" id="m_add">Add load</button></details></div>
+
+<div class="card"><h3>3. Triage</h3>
+<div id="x_sum" class="mut"></div>
+<label style="display:inline-block;margin-right:14px"><input type="checkbox" id="f_pass">Hide Pass</label>
+<label style="display:inline-block;margin-right:14px"><input type="checkbox" id="f_dec" checked>Hide brokers that won't factor</label>
+<label style="display:inline-block;margin-right:14px"><input type="checkbox" id="f_phone">Only with phone</label>
+<button class="b s sm" id="x_clear">Clear all rows</button>
+<div class="scroll"><table id="x_tbl"></table></div></div>
+</section>
+
+<!-- ============ CHECK ============ -->
 <section id="t-check">
 <div class="card"><div class="grid">
 <label>Broker / shipper<input id="c_name"></label>
+<label>MC #<input id="c_mc"></label>
+<label>Driver / carrier<input id="c_driver" list="dl_drv"></label>
 <label>Origin<input id="c_origin"></label>
 <label>Destination<input id="c_dest"></label>
 <label>Flat pay ($)<input id="c_pay" type="number" inputmode="decimal"></label>
@@ -56,24 +93,52 @@ pre{white-space:pre-wrap;background:var(--bg);padding:10px;border-radius:8px;bor
 <label>Terrain<select id="c_terrain"><option>Flat</option><option>Rolling</option><option>Mountain</option></select></label>
 <label>Diesel $/gal<input id="c_diesel" type="number" step="0.01" inputmode="decimal"></label>
 <label>Tolls ($)<input id="c_tolls" type="number" inputmode="decimal"></label>
-<label>Accessorials ($: tarp, chains, detention)<input id="c_acc" type="number" inputmode="decimal"></label>
+<label>Accessorials ($)<input id="c_acc" type="number" inputmode="decimal"></label>
 <label>Pickup date<input id="c_pu" type="date"></label>
 <label>Delivery date<input id="c_del" type="date"></label>
 <label style="padding-top:22px"><input id="c_tarp" type="checkbox">Needs tarp</label>
 </div></div>
 <div class="card" id="c_out"></div>
-<div class="card"><button class="b" id="c_save">Save to log</button><button class="b s" id="c_copy">Copy counter text</button><button class="b s" id="c_clear">Clear</button></div>
+<div class="card"><button class="b" id="c_save">Add to tracker</button><button class="b s" id="c_copy">Copy counter text</button><button class="b s" id="c_clear">Clear</button></div>
 </section>
 
-<section id="t-compare">
-<div class="card"><h2>Compare loads</h2>
-<label style="max-width:200px">Diesel $/gal<input id="k_diesel" type="number" step="0.01"></label>
-<div class="scroll"><table id="k_in"></table></div></div>
-<div class="card"><div class="scroll"><table id="k_out"></table></div></div>
+<!-- ============ TRACKER ============ -->
+<section id="t-tracker">
+<div class="card"><details id="t_det"><summary id="t_title">Add a load to the tracker</summary>
+<label>Paste rate con text (optional, copy from the PDF) <textarea id="t_paste" rows="3"></textarea></label>
+<button class="b s sm" id="t_fill">Fill fields from pasted text</button>
+<div class="grid" id="t_form"></div>
+<div class="mut" id="t_calc"></div>
+<button class="b" id="t_save">Save load</button><button class="b s" id="t_cancel">Clear form</button></details></div>
+<div class="card"><h2>Load tracker</h2>
+<label style="max-width:240px">Show status<select id="t_filter"></select></label>
+<button class="b s" id="t_copyall">Copy all rows for Google Sheets</button>
+<button class="b s" id="t_csv">Export CSV</button>
+<div class="mut">Same columns as your Google Sheet. Paste the copied rows into the first empty row. Click “Copy row” on one load to add just that one.</div>
+<div class="scroll"><table id="t_tbl"></table></div></div>
 </section>
 
+<!-- ============ BROKERS ============ -->
+<section id="t-brokers">
+<div class="card"><h3>Follow up today</h3><div id="b_follow"></div></div>
+<div class="card"><h2 id="b_title">Add a broker or customer</h2><div class="grid">
+<label>Name / company<input id="b_name"></label>
+<label>Type<select id="b_type"><option>Broker</option><option>Shipper</option><option>Manufacturer</option><option>Prospect</option></select></label>
+<label>MC #<input id="b_mc"></label>
+<label>Phone<input id="b_phone" type="tel"></label><label>Email<input id="b_email" type="email"></label>
+<label>Factoring approval<select id="b_factor"><option value="">Not checked</option><option value="approved">Approved</option><option value="declined">Not approved</option></select></label>
+<label>Experience<select id="b_rating"><option value="">No history</option><option value="good">Good</option><option value="bad">Bad</option></select></label>
+<label>Lanes<input id="b_lanes"></label>
+<label>Last contacted<input id="b_last" type="date"></label><label>Next follow-up<input id="b_next" type="date"></label></div>
+<label>Notes (good and bad experiences)<textarea id="b_notes" rows="3"></textarea></label>
+<div id="b_links" class="mut"></div>
+<button class="b" id="b_save">Save</button><button class="b s" id="b_new">New</button></div>
+<div class="card"><label>Search<input id="b_find" placeholder="name or MC"></label><div class="scroll"><table id="b_tbl"></table></div></div>
+</section>
+
+<!-- ============ QUOTE ============ -->
 <section id="t-quote">
-<div class="card"><h2>Quote a direct shipper</h2><div class="grid">
+<div class="card"><h2>Quote a direct shipper or manufacturer</h2><div class="grid">
 <label>Shipper<input id="q_ship"></label>
 <label>Contact name<input id="q_contact"></label>
 <label>Origin<input id="q_origin"></label>
@@ -93,34 +158,21 @@ pre{white-space:pre-wrap;background:var(--bg);padding:10px;border-radius:8px;bor
 <div class="mut">To save a PDF: Print, then choose “Save as PDF” in your browser’s print dialog.</div></div>
 </section>
 
-<section id="t-log">
-<div class="card"><h3>Follow up today</h3><div id="l_follow"></div></div>
-<div class="card"><h2>Load log</h2><div class="scroll"><table id="l_tbl"></table></div></div>
-<div class="card"><h2>Contacts</h2>
-<div class="grid">
-<label>Name<input id="n_name"></label><label>Company<input id="n_co"></label>
-<label>Type<select id="n_type"><option>Broker</option><option>Shipper</option><option>Prospect</option></select></label>
-<label>Phone<input id="n_phone" type="tel"></label><label>Email<input id="n_email" type="email"></label>
-<label>Lanes<input id="n_lanes"></label><label>Last contacted<input id="n_last" type="date"></label>
-<label>Next follow-up<input id="n_next" type="date"></label></div>
-<label>Notes<textarea id="n_notes" rows="2"></textarea></label>
-<button class="b" id="n_add">Add contact</button>
-<div class="scroll"><table id="n_tbl"></table></div></div>
-</section>
-
+<!-- ============ WEEK ============ -->
 <section id="t-week">
 <div class="card"><h2>This week</h2><div class="grid" id="w_cards"></div></div>
 <div class="card"><h3>$/total mile, last 10 loads</h3><div id="w_chart"></div></div>
 </section>
 
+<!-- ============ SETTINGS ============ -->
 <section id="t-settings">
 <div class="card"><h2>Settings</h2><div class="grid" id="s_form"></div>
 <p class="mut">These are starting guesses. Replace them with your own fuel records after 2–3 weeks.</p></div>
 <div class="card"><h3>Data</h3>
 <button class="b" id="s_exj">Export JSON</button>
 <button class="b s" id="s_imp">Import JSON</button><input type="file" id="s_file" accept=".json,application/json" style="display:none">
-<button class="b s" id="s_exc1">Export contacts CSV</button>
-<button class="b s" id="s_exc2">Export loads CSV</button>
+<button class="b s" id="s_exc1">Export brokers CSV</button>
+<button class="b s" id="s_exc2">Export loads CSV (Salesforce)</button>
 <div class="mut">Everything is stored in this browser only (localStorage). Export a backup now and then.</div>
 <div style="margin-top:8px"><button class="b d" id="s_reset">Reset settings to defaults</button></div></div>
 </section>
@@ -129,10 +181,10 @@ pre{white-space:pre-wrap;background:var(--bg);padding:10px;border-radius:8px;bor
 <script>
 /* ======================= PURE FUNCTIONS ======================= */
 var DEFAULTS={mpgEmpty:15,mpgLoaded:11,refWeight:10000,tFlat:1,tRolling:0.92,tMountain:0.82,lossPer1000:0.25,
-varCost:0.17,fixedDay:175,factPct:3,factFee:5,floor:2.25,target:2.60,gvwr:26000,emptyWt:11500,cdl:'No',
-fscBase:4.00,diesel:4.00,company:'',mc:'',dot:'',phone:'',whyUs:''};
+varCost:0.17,fixedDay:175,factPct:3,factFee:5,dispPct:8,floor:2.00,target:2.50,gvwr:26000,emptyWt:11500,cdl:'No',
+fscBase:4.00,diesel:4.00,equipment:"40' hot shot",weight:13000,drivers:'',signoff:'',company:'',mc:'',dot:'',phone:'',whyUs:'',factorName:'',factorUrl:''};
 function terrainMult(s,t){return t==='Mountain'?s.tMountain:t==='Rolling'?s.tRolling:s.tFlat}
-function num(v){var n=parseFloat(v);return isFinite(n)?n:0}
+function num(v){var n=parseFloat(String(v==null?'':v).replace(/[$,]/g,''));return isFinite(n)?n:0}
 function dayNum(d){if(!d)return null;var p=String(d).split('-');if(p.length<3)return null;return Date.UTC(+p[0],+p[1]-1,+p[2])/86400000}
 function loadedMpgOf(s,weight,terrain){return Math.max(5,(s.mpgLoaded-Math.max(0,weight-s.refWeight)/1000*s.lossPer1000)*terrainMult(s,terrain))}
 function scoreLoad(s,rate){return rate>=s.target?'Take it':rate>=s.floor?'Counter':'Pass'}
@@ -145,19 +197,83 @@ function calcLoad(s,i){
   var lm=loadedMpgOf(s,w,i.terrain),em=s.mpgEmpty*terrainMult(s,i.terrain);
   var gallons=loaded/lm+dead/em,fuel=gallons*diesel;
   var fact=pay*(s.factPct/100)+s.factFee;
+  var disp=pay*((s.dispPct||0)/100);
   var a=dayNum(i.pu),b=dayNum(i.del),days;
   if(a!==null&&b!==null)days=Math.max(1,b-a+1);else if(i.days)days=Math.max(1,num(i.days));else days=Math.max(1,Math.ceil(total/550));
-  var profit=pay+acc-fuel-tolls-fact-s.varCost*total-s.fixedDay*days;
+  var profit=pay+acc-fuel-tolls-fact-disp-s.varCost*total-s.fixedDay*days;
   var rate=total>0?(pay+acc)/total:0;
-  return{totalMiles:total,loadedMpg:lm,emptyMpg:em,gallons:gallons,fuelCost:fuel,factoring:fact,tripDays:days,
+  return{totalMiles:total,loadedMpg:lm,emptyMpg:em,gallons:gallons,fuelCost:fuel,factoring:fact,dispatcherFee:disp,carrierPay:pay+acc-disp,tripDays:days,
     profit:profit,profitPerDay:profit/days,ratePerLoaded:loaded>0?(pay+acc)/loaded:0,ratePerTotalMile:rate,
     verdict:total>0?scoreLoad(s,rate):'—',counterPay:Math.ceil((s.target*total-acc)/25)*25};
 }
+/* ---- Load board text parsing (heuristic; always review the result) ---- */
+var CITY_RE=/([A-Z][A-Za-z.'\- ]{1,25}),\s*([A-Z]{2})\b/g;
+var PHONE_RE=/(?:\(\d{3}\)|\d{3})[-.\s]?\d{3}[-.\s]\d{4}/;
+function emptyLoad(){return{origin:'',dest:'',dead:0,loaded:0,pay:0,rpm:0,weight:0,broker:'',mc:'',phone:'',email:''}}
+function parseLoadBlock(text){
+  var o=emptyLoad(),t=String(text),m,cp=t;
+  if(m=t.match(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/))o.email=m[0];
+  if(m=t.match(PHONE_RE))o.phone=m[0];
+  if(m=t.match(/\bMC\s*(?:#|No\.?|Number)?\s*:?\s*(\d{4,8})\b/i))o.mc=m[1];
+  if(m=t.match(/([\d,]{3,6})\s*(?:lb|lbs)\b/i))o.weight=num(m[1]);
+  cp=cp.replace(/([\d,]{3,6})\s*(?:lb|lbs)\b/ig,' ');
+  var cities=[];t.replace(CITY_RE,function(x,c,st){cities.push(c.trim()+', '+st);return x});
+  if(cities.length>0)o.origin=cities[0];if(cities.length>1)o.dest=cities[1];
+  if(m=cp.match(/(?:\bDH\b|deadhead|O-?DH)\s*:?\s*(\d[\d,]*)/i)){o.dead=num(m[1]);cp=cp.replace(m[0],' ')}
+  else if(m=cp.match(/(\d[\d,]*)\s*(?:mi\s*)?(?:DH|deadhead)\b/i)){o.dead=num(m[1]);cp=cp.replace(m[0],' ')}
+  if(m=cp.match(/\$\s*(\d+(?:\.\d{1,2})?)\s*\/\s*mi/i)){o.rpm=num(m[1]);cp=cp.replace(m[0],' ')}
+  if(m=cp.match(/(?:trip|loaded|distance)\s*:?\s*(\d[\d,]*)/i))o.loaded=num(m[1]);
+  else if(m=cp.match(/(\d[\d,]*)\s*(?:mi|miles)\b/i))o.loaded=num(m[1]);
+  if(m=cp.match(/\$\s*([\d,]{3,}(?:\.\d{1,2})?)/))o.pay=num(m[1]);
+  var lines=t.split(/\n/);
+  for(var k=0;k<lines.length;k++){var L=lines[k];
+    if(/\b(LLC|INC\.?|LOGISTICS?|FREIGHT|TRANSPORT\w*|BROKERAGE|EXPRESS|GROUP|SHIPPING|TRUCKING|CARRIERS?|CO\.?)\b/i.test(L)){
+      var c=L.replace(/\bMC\s*(?:#|No\.?|Number)?\s*:?\s*\d+/ig,'').replace(PHONE_RE,'').replace(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/,'').replace(/[|·,;:-]+\s*$/,'').trim();
+      if(c&&!/^\$/.test(c)){o.broker=c;break}}}
+  if(!o.pay&&o.rpm&&o.loaded)o.pay=Math.round(o.rpm*o.loaded);
+  return o}
+var HDR=[['rpm',/^(\$?\s*\/\s*mi|rate\s*\/\s*mi|rpm|\$\/mi|rate per mile)/i],['dead',/^(dh|deadhead|o-?dh|dh-?o|dho)/i],['origin',/^(origin|pickup|pick up|from|o-?city)/i],['dest',/^(dest|delivery|drop|to$|d-?city)/i],
+ ['loaded',/^(miles|trip|loaded|distance)/i],['pay',/^(rate|pay|total|price|\$|amount)/i],['broker',/^(company|broker|posted by|contact company|name)/i],['mc',/^mc/i],['phone',/^(phone|tel|contact phone)/i],['email',/^e-?mail/i],['weight',/^(weight|wt)/i]];
+function parseLoadText(text){
+  var raw=String(text||'').replace(/\r/g,'').trim();if(!raw)return[];
+  var lines=raw.split('\n').filter(function(l){return l.trim()});
+  if(lines.length>1&&lines[0].indexOf('\t')>=0){
+    var hs=lines[0].split('\t'),map=[],hit=0;
+    hs.forEach(function(h,idx){var f=null;for(var k=0;k<HDR.length;k++){if(HDR[k][1].test(h.trim())){f=HDR[k][0];break}}map[idx]=f;if(f)hit++});
+    if(hit>=3){return lines.slice(1).map(function(L){var c=L.split('\t'),o=emptyLoad();
+      map.forEach(function(f,idx){if(!f||c[idx]==null)return;var v=c[idx].trim();if(!v)return;
+        if(['dead','loaded','pay','rpm','weight'].indexOf(f)>=0)o[f]=num(v);else o[f]=v});
+      if(!o.pay&&o.rpm&&o.loaded)o.pay=Math.round(o.rpm*o.loaded);
+      if(o.rpm&&o.pay&&o.pay<20&&o.loaded){o.pay=Math.round(o.pay*o.loaded)}
+      return o}).filter(function(o){return o.origin||o.dest||o.pay||o.loaded})}}
+  var cnt=function(l){var n=0;l.replace(CITY_RE,function(x){n++;return x});return n};
+  var blocks;
+  if(lines.length>1&&lines.every(function(l){return cnt(l)>=2}))blocks=lines;
+  else{blocks=raw.split(/\n\s*\n/)}
+  return blocks.map(parseLoadBlock).filter(function(o){return o.origin||o.dest||o.pay||o.loaded})}
+function toISO(d){var m=String(d).match(/(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);if(!m)return'';var y=+m[3];if(y<100)y+=2000;return y+'-'+('0'+m[1]).slice(-2)+'-'+('0'+m[2]).slice(-2)}
+function parseRateCon(text){
+  var o=parseLoadBlock(text),t=String(text),m;o.loadId='';o.pu='';o.del='';
+  if(m=t.match(/(?:load|ref(?:erence)?|order|pro|shipment|confirmation)\s*(?:#|no\.?|number|id)?\s*:?\s*#?\s*([A-Z0-9][A-Z0-9-]{3,})/i))o.loadId=m[1];
+  var ds=t.match(/\d{1,2}\/\d{1,2}\/\d{2,4}/g)||[];if(ds[0])o.pu=toISO(ds[0]);if(ds[1])o.del=toISO(ds[1]);
+  if(m=t.match(/(?:total|rate|amount|pay)[^$\n]{0,25}\$\s*([\d,]+(?:\.\d{2})?)/i))o.pay=num(m[1]);
+  return o}
+function triageRow(s,r,ctx){
+  var pay=r.pay||(r.rpm&&r.loaded?r.rpm*r.loaded:0),total=num(r.loaded)+num(r.dead);
+  var c=calcLoad(s,{pay:pay,loaded:r.loaded,dead:r.dead,weight:r.weight||ctx.weight||0,terrain:'Flat',diesel:ctx.diesel,pu:ctx.pickup});
+  var status=(pay>0&&total>0)?c.verdict:'No rate';
+  return{calc:c,pay:pay,status:status,rate:c.ratePerTotalMile}}
+var STATUS_RANK={'Take it':1,'Counter':2,'No rate':3,'Pass':4};
 /* ======================= STATE ======================= */
 var KEY='hotshotDesk.v1';
-var DB={settings:Object.assign({},DEFAULTS),loads:[],contacts:[],compare:[],ui:{}};
-function load(){try{var r=localStorage.getItem(KEY);if(r){var d=JSON.parse(r);
-  DB.settings=Object.assign({},DEFAULTS,d.settings||{});DB.loads=d.loads||[];DB.contacts=d.contacts||[];DB.compare=d.compare||[];DB.ui=d.ui||{}}}catch(e){}}
+var DB={v:2,settings:Object.assign({},DEFAULTS),loads:[],brokers:[],search:[],ui:{tab:'search',equip:'',weight:0,pickup:''}};
+function migrate(d){
+  if(d.contacts&&!d.brokers){d.brokers=d.contacts.map(function(c){return{id:c.id,name:c.company||c.name,type:c.type||'Broker',mc:'',phone:c.phone||'',email:c.email||'',factor:'',rating:'',lanes:c.lanes||'',notes:[c.name,c.notes].filter(Boolean).join(' — '),last:c.last||'',next:c.next||''}})}
+  (d.loads||[]).forEach(function(l,i){if(l.loadId!==undefined)return;var g=(l.pay||0)+(l.acc||0);
+    Object.assign(l,{loadId:'',status:l.paidDate?'Paid':'Delivered',carrier:'',equip:'',pu:'',del:l.date||'',loaded:l.loaded||l.totalMiles||0,dead:l.dead||0,gross:g,fee:0,carrierPay:g,broker:l.customer||'',mc:'',contact:'',notes:''})});
+  return d}
+function load(){try{var r=localStorage.getItem(KEY);if(r){var d=migrate(JSON.parse(r));
+  DB.settings=Object.assign({},DEFAULTS,d.settings||{});DB.loads=d.loads||[];DB.brokers=d.brokers||[];DB.search=d.search||[];DB.ui=Object.assign(DB.ui,d.ui||{})}}catch(e){}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){toast('Could not save (storage full or blocked)')}}
 function S(){return DB.settings}
 /* ======================= HELPERS ======================= */
@@ -170,23 +286,81 @@ function copy(text){
   function fb(){var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('Copied')}catch(e){toast('Copy failed')}document.body.removeChild(ta)}
   if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).then(function(){toast('Copied')},fb);else fb()}
 function download(name,text,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a)}
-function vcls(v){return v==='Take it'?'Take':v}
+function vcls(v){return v==='Take it'?'Take':v==='No rate'?'No':v}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function slug(s){return String(s||'').trim().replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'')||'x'}
+function drivers(){return String(S().drivers||'').split(',').map(function(x){return x.trim()}).filter(Boolean)}
+function pill(name){if(!name)return'';var i=drivers().indexOf(name);if(i<0)i=name.length;return'<span class="pill" style="background:hsl('+(i*67%360)+',55%,40%);color:#fff">'+esc(name)+'</span>'}
+function findBroker(mc,name){var m=String(mc||'').trim(),n=String(name||'').trim().toLowerCase();
+  for(var i=0;i<DB.brokers.length;i++){var b=DB.brokers[i];if(m&&b.mc===m)return b}
+  if(!m&&n)for(var j=0;j<DB.brokers.length;j++){if(DB.brokers[j].name.toLowerCase()===n)return DB.brokers[j]}return null}
+function ensureBroker(o){var b=findBroker(o.mc,o.name);if(b){['phone','email','mc'].forEach(function(k){if(!b[k]&&o[k])b[k]=o[k]});return b}
+  if(!o.name&&!o.mc)return null;b={id:uid(),name:o.name||('MC '+o.mc),type:'Broker',mc:o.mc||'',phone:o.phone||'',email:o.email||'',factor:'',rating:'',lanes:'',notes:'',last:'',next:''};DB.brokers.push(b);return b}
+function safeUrl(mc){return'https://safer.fmcsa.dot.gov/query.asp?searchtype=ANY&query_type=queryCarrierSnapshot&query_param=MC_MX&query_string='+encodeURIComponent(mc)}
+function factorUrl(mc){var u=S().factorUrl;return u&&mc?u.replace(/\{mc\}/g,encodeURIComponent(mc)):''}
 /* ======================= TABS ======================= */
-var TABS=[['check','Check'],['compare','Compare'],['quote','Quote'],['log','Log'],['week','Week'],['settings','Settings']];
-function showTab(id){TABS.forEach(function(t){$('t-'+t[0]).classList.toggle('on',t[0]===id);$('nav').children[TABS.indexOf(t)].classList.toggle('on',t[0]===id)});
-  if(id==='log')renderLog();if(id==='week')renderWeek();if(id==='compare')renderCompare();if(id==='quote')renderQuote();window.scrollTo(0,0)}
+var TABS=[['search','Search'],['check','Check'],['tracker','Tracker'],['brokers','Brokers'],['quote','Quote'],['week','Week'],['settings','Settings']];
+function showTab(id){TABS.forEach(function(t,k){$('t-'+t[0]).classList.toggle('on',t[0]===id);$('nav').children[k].classList.toggle('on',t[0]===id)});
+  DB.ui.tab=id;save();
+  if(id==='search')renderSearch();if(id==='tracker')renderTracker();if(id==='brokers')renderBrokers();if(id==='week')renderWeek();if(id==='quote')renderQuote();window.scrollTo(0,0)}
 $('nav').innerHTML=TABS.map(function(t){return'<button data-t="'+t[0]+'">'+t[1]+'</button>'}).join('');
 $('nav').addEventListener('click',function(e){var t=e.target.getAttribute('data-t');if(t)showTab(t)});
-/* ======================= 1. CHECK ======================= */
-var CF=['name','origin','dest','pay','loaded','dead','weight','terrain','diesel','tolls','acc','pu','del'];
+/* ======================= SEARCH / TRIAGE ======================= */
+function ctx(){return{equip:DB.ui.equip||S().equipment,weight:DB.ui.weight||S().weight,pickup:DB.ui.pickup,diesel:S().diesel}}
+function buildEmail(r,t,c){var s=S(),to=r.email||'',lane=(r.origin||'?')+' to '+(r.dest||'?');
+  var subj=c.equip+' available: '+lane+(c.pickup?' ('+c.pickup+')':'');
+  var intro='Hi,\n\nIs your load '+lane+' still available? I have a '+c.equip+' ('+Number(c.weight).toLocaleString()+' lb capacity)'+(c.pickup?' ready '+c.pickup:'')+'.\n\n';
+  var ask;
+  if(t.status==='No rate')ask='What is your best rate on it?';
+  else if(t.status==='Take it')ask='The posted rate of '+money(t.pay)+' works. Please send the rate confirmation.';
+  else ask='I can do it for '+money(t.calc.counterPay)+' all-in. On time, clean safety record.';
+  var sig='\n\nThanks,\n'+[s.signoff,s.company].filter(Boolean).join(', ')+(s.mc?'\nMC '+s.mc:'')+(s.phone?'\n'+s.phone:'');
+  return'mailto:'+encodeURIComponent(to).replace('%40','@')+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(intro+ask+sig)}
+function renderSearch(){
+  var s=S(),c=ctx();$('x_equip').value=c.equip;$('x_weight').value=c.weight;$('x_pickup').value=c.pickup||'';$('x_diesel').value=s.diesel;
+  $('x_floor').textContent=money(s.floor,2);$('x_target').textContent=money(s.target,2);
+  var hp=$('f_pass').checked,hd=$('f_dec').checked,ph=$('f_phone').checked;
+  var rows=DB.search.map(function(r){var t=triageRow(s,r,c),b=findBroker(r.mc,r.broker);
+    return{r:r,t:t,b:b,dec:!!(b&&b.factor==='declined')}});
+  var counts={'Take it':0,'Counter':0,'No rate':0,'Pass':0};rows.forEach(function(x){counts[x.t.status]++});
+  $('x_sum').textContent=rows.length+' results · '+counts['Take it']+' Take it · '+counts['Counter']+' Counter (room to negotiate) · '+counts['No rate']+' no rate posted · '+counts['Pass']+' Pass';
+  rows=rows.filter(function(x){return!(hp&&x.t.status==='Pass')&&!(hd&&x.dec)&&!(ph&&!x.r.phone)});
+  rows.sort(function(a,b){if(a.dec!==b.dec)return a.dec?1:-1;var ra=STATUS_RANK[a.t.status],rb=STATUS_RANK[b.t.status];return ra!==rb?ra-rb:b.t.rate-a.t.rate});
+  var h='<tr><th>Lane</th><th>DH</th><th>Loaded</th><th>Pay</th><th>$/total mi</th><th>Status</th><th>Broker</th><th>Actions</th></tr>';
+  rows.forEach(function(x){var r=x.r,t=x.t,b=x.b,id=r.id,badges='';
+    if(b){if(b.factor==='approved')badges+=' <span class="pill p-Take">factors ✓</span>';if(b.factor==='declined')badges+=' <span class="pill p-Pass">won\'t factor</span>';
+      if(b.rating==='good')badges+=' <span class="pill p-Take">good history</span>';if(b.rating==='bad')badges+=' <span class="pill p-Pass">bad history</span>'}
+    else if(r.mc||r.broker)badges+=' <span class="pill p-No">not vetted</span>';
+    var act=(r.phone?'<a class="b sm" href="tel:'+esc(r.phone.replace(/[^\d+]/g,''))+'">Call</a>':'')+
+      (r.email?'<a class="b sm s" href="'+esc(buildEmail(r,t,c))+'">Email</a>':'')+
+      '<button class="b sm s" data-a="vet" data-id="'+id+'">Vet</button><button class="b sm s" data-a="check" data-id="'+id+'">Check</button><button class="b sm s" data-a="book" data-id="'+id+'">Book</button><button class="b sm s" data-a="del" data-id="'+id+'">✕</button>';
+    h+='<tr'+(x.dec||t.status==='Pass'?' class="dim"':'')+'><td>'+esc(r.origin)+' → '+esc(r.dest)+'</td><td>'+(r.dead||'')+'</td><td>'+(r.loaded||'')+'</td><td>'+(t.pay?money(t.pay):'—')+'</td>'+
+     '<td><b>'+(t.pay?money(t.rate,2):'—')+'</b>'+(t.status==='Counter'?'<br><span class="mut">ask '+money(t.calc.counterPay)+'</span>':'')+'</td><td><span class="pill p-'+vcls(t.status)+'">'+t.status+'</span>'+
+     (t.status==='No rate'?'<br><span class="mut">'+(r.phone?'call for rate':r.email?'email for rate':'no contact')+'</span>':'')+'</td>'+
+     '<td>'+esc(r.broker)+(r.mc?'<br><span class="mut">MC '+esc(r.mc)+'</span>':'')+badges+'</td><td>'+act+'</td></tr>'});
+  $('x_tbl').innerHTML=DB.search.length?h:'<tr><td class="mut">Paste the load board results above to start.</td></tr>'}
+function addRows(list){list.forEach(function(o){o.id=uid();DB.search.push(o)});if(DB.search.length>400)DB.search=DB.search.slice(-400);save();renderSearch()}
+$('x_parse').onclick=function(){var l=parseLoadText($('x_paste').value);if(!l.length){toast('Nothing recognized. Try adding one by hand.');return}addRows(l);$('x_paste').value='';toast(l.length+' loads added')};
+$('m_add').onclick=function(){var o={origin:$('m_origin').value,dest:$('m_dest').value,dead:num($('m_dead').value),loaded:num($('m_loaded').value),pay:num($('m_pay').value),rpm:0,weight:0,broker:$('m_broker').value,mc:$('m_mc').value.trim(),phone:$('m_phone').value,email:$('m_email').value};
+  if(!o.origin&&!o.dest&&!o.loaded){toast('Enter a lane or miles');return}addRows([o]);['origin','dest','dead','loaded','pay','broker','mc','phone','email'].forEach(function(f){$('m_'+f).value=''})};
+['equip','weight','pickup'].forEach(function(f){$('x_'+f).addEventListener('input',function(){DB.ui[f]=f==='weight'?num(this.value):this.value;save();renderSearch()})});
+$('x_diesel').addEventListener('input',function(){DB.settings.diesel=num(this.value);save();renderSearch()});
+['f_pass','f_dec','f_phone'].forEach(function(id){$(id).onchange=renderSearch});
+$('x_clear').onclick=function(){if(this.getAttribute('data-c')){DB.search=[];save();renderSearch();this.textContent='Clear all rows';this.removeAttribute('data-c')}else{this.setAttribute('data-c',1);this.textContent='Tap again to confirm'}};
+$('x_tbl').addEventListener('click',function(e){var a=e.target.getAttribute('data-a'),id=e.target.getAttribute('data-id');if(!a)return;
+  var r=DB.search.filter(function(x){return x.id===id})[0];if(!r)return;
+  if(a==='del'){DB.search=DB.search.filter(function(x){return x.id!==id});save();renderSearch()}
+  else if(a==='check'){var c=ctx(),t=triageRow(S(),r,c);$('c_name').value=r.broker;$('c_mc').value=r.mc;$('c_origin').value=r.origin;$('c_dest').value=r.dest;$('c_pay').value=t.pay||'';$('c_loaded').value=r.loaded||'';$('c_dead').value=r.dead||'';$('c_weight').value=r.weight||c.weight;$('c_diesel').value=S().diesel;$('c_pu').value=c.pickup||'';$('c_del').value='';renderCheck();showTab('check')}
+  else if(a==='book'){var c2=ctx(),t2=triageRow(S(),r,c2);fillTracker({status:'Booked',equip:c2.equip,origin:r.origin,dest:r.dest,pu:c2.pickup||'',loaded:r.loaded,dead:r.dead,gross:t2.pay||'',broker:r.broker,mc:r.mc,contact:[r.phone,r.email].filter(Boolean).join(' / ')});showTab('tracker');$('t_det').open=true}
+  else if(a==='vet'){var b=ensureBroker({name:r.broker,mc:r.mc,phone:r.phone,email:r.email});if(!b){toast('No broker name or MC on this row');return}save();editBroker(b.id);showTab('brokers')}});
+/* ======================= CHECK ======================= */
+var CF=['name','mc','driver','origin','dest','pay','loaded','dead','weight','terrain','diesel','tolls','acc','pu','del'];
 function cIn(){var o={};CF.forEach(function(f){o[f]=$('c_'+f).value});o.tarp=$('c_tarp').checked;return o}
 var lastCounter='';
 function renderCheck(){
   var i=cIn(),s=S(),r=calcLoad(s,i),pl=checkPayload(s,num(i.weight)),out=$('c_out');
   if(r.totalMiles<=0){out.innerHTML='<div class="mut">Enter pay and miles to see the verdict.</div>';lastCounter='';return}
-  var cls=vcls(r.verdict),pay=num(i.pay);
-  var line='';lastCounter='';
+  var cls=vcls(r.verdict),pay=num(i.pay),line='';lastCounter='';
   if(r.verdict==='Take it'){line='<b>Meets your target.</b> Accept as quoted.'}
   else{lastCounter='I can do it for '+money(r.counterPay)+' all-in. '+(i.tarp?'Tarped, ':'')+'on time, clean safety record.';
     line='<b>Counter at '+money(r.counterPay)+'</b> (+'+money(r.counterPay-pay)+') to hit '+money(s.target,2)+'/total mi.<pre>'+esc(lastCounter)+'</pre>'}
@@ -195,50 +369,121 @@ function renderCheck(){
   else if(pl.level==='amber')pn='<div class="amber">Caution: within 10% of max payload ('+pl.available.toLocaleString()+' lb).</div>';
   else if(num(i.weight)>0)pn='<div class="ok">Payload OK ('+pl.available.toLocaleString()+' lb available).</div>';
   if(s.gvwr>26000&&s.cdl!=='Yes')pn+='<div class="amber">GVWR over 26,000 lb usually requires a CDL, and Settings says no CDL.</div>';
+  var b=findBroker(i.mc,i.name),bn='';
+  if(b){if(b.factor==='declined')bn+='<div class="red">This broker is marked as not approved for factoring.</div>';if(b.rating==='bad')bn+='<div class="amber">Bad history with this broker: '+esc(b.notes)+'</div>';if(b.rating==='good')bn+='<div class="ok">Good history with this broker.</div>'}
   out.innerHTML='<div class="mut">Per total mile</div><div class="big">'+money(r.ratePerTotalMile,2)+'</div>'+
   '<div class="mut">'+money(r.ratePerLoaded,2)+' per loaded mile · '+r.totalMiles+' total miles</div>'+
   '<p><span class="badge '+cls+'">'+r.verdict+'</span></p>'+
-  '<div class="grid"><div><div class="mut">Profit</div><div class="stat">'+money(r.profit)+'</div></div>'+
+  '<div class="grid"><div><div class="mut">Carrier profit</div><div class="stat">'+money(r.profit)+'</div></div>'+
   '<div><div class="mut">Profit / day ('+r.tripDays+' d)</div><div class="stat">'+money(r.profitPerDay)+'</div></div>'+
   '<div><div class="mut">Fuel ('+r.gallons.toFixed(1)+' gal)</div><div class="stat">'+money(r.fuelCost)+'</div></div>'+
-  '<div><div class="mut">Factoring</div><div class="stat">'+money(r.factoring,2)+'</div></div>'+
-  '<div><div class="mut">Loaded MPG</div><div class="stat">'+r.loadedMpg.toFixed(1)+'</div></div></div><p>'+line+'</p>'+pn;
-}
+  '<div><div class="mut">Dispatcher fee</div><div class="stat">'+money(r.dispatcherFee,2)+'</div></div>'+
+  '<div><div class="mut">Carrier pay</div><div class="stat">'+money(r.carrierPay,2)+'</div></div>'+
+  '<div><div class="mut">Factoring</div><div class="stat">'+money(r.factoring,2)+'</div></div></div><p>'+line+'</p>'+pn+bn}
 CF.concat(['tarp']).forEach(function(f){var el=$('c_'+f);el.addEventListener('input',renderCheck);el.addEventListener('change',renderCheck)});
 $('c_diesel').addEventListener('change',function(){DB.settings.diesel=num(this.value);save()});
 $('c_copy').onclick=function(){if(lastCounter)copy(lastCounter);else toast('No counter needed')};
 $('c_clear').onclick=function(){CF.forEach(function(f){if(f!=='diesel'&&f!=='terrain')$('c_'+f).value=''});$('c_tarp').checked=false;renderCheck()};
-$('c_save').onclick=function(){
-  var i=cIn(),r=calcLoad(S(),i);if(r.totalMiles<=0){toast('Enter miles first');return}
-  DB.loads.push({id:uid(),date:i.del||i.pu||today(),customer:i.name||'(unnamed)',origin:i.origin.trim(),dest:i.dest.trim(),pay:num(i.pay),acc:num(i.acc),
-    loaded:num(i.loaded),dead:num(i.dead),totalMiles:r.totalMiles,fuel:r.fuelCost,profit:r.profit,verdict:r.verdict,paidDate:''});
-  save();toast('Saved to log')};
-/* ======================= 2. COMPARE ======================= */
-var sortKey='ppd';
-function renderCompareIn(){
-  while(DB.compare.length<6)DB.compare.push({pay:'',loaded:'',dead:'',terrain:'Flat',weight:''});
-  var h='<tr><th>#</th><th>Pay $</th><th>Loaded mi</th><th>Deadhead mi</th><th>Terrain</th><th>Weight lb</th></tr>';
-  DB.compare.slice(0,6).forEach(function(r,n){h+='<tr><td>'+(n+1)+'</td>'+
-   ['pay','loaded','dead'].map(function(f){return'<td><input type="number" inputmode="decimal" data-n="'+n+'" data-f="'+f+'" value="'+esc(r[f])+'"></td>'}).join('')+
-   '<td><select data-n="'+n+'" data-f="terrain">'+['Flat','Rolling','Mountain'].map(function(t){return'<option'+(r.terrain===t?' selected':'')+'>'+t+'</option>'}).join('')+'</select></td>'+
-   '<td><input type="number" inputmode="decimal" data-n="'+n+'" data-f="weight" value="'+esc(r.weight)+'"></td></tr>'});
-  $('k_in').innerHTML=h}
-function renderCompareOut(){
-  var d=num($('k_diesel').value);var rows=[];
-  DB.compare.slice(0,6).forEach(function(r,n){if(num(r.pay)>0&&num(r.loaded)+num(r.dead)>0){
-    var c=calcLoad(S(),{pay:r.pay,loaded:r.loaded,dead:r.dead,weight:r.weight,terrain:r.terrain,diesel:d});c.n=n;rows.push(c)}});
-  rows.sort(function(a,b){return sortKey==='rate'?b.ratePerTotalMile-a.ratePerTotalMile:b.profitPerDay-a.profitPerDay});
-  var h='<tr><th>Load</th><th class="sort" data-s="rate">$/total mi ↕</th><th class="sort" data-s="ppd">Profit/day ↕</th><th>Profit</th><th>Verdict</th><th></th></tr>';
-  rows.forEach(function(c,k){h+='<tr'+(k===0?' class="best"':'')+'><td>#'+(c.n+1)+(k===0?' ★ best':'')+'</td><td>'+money(c.ratePerTotalMile,2)+'</td><td>'+money(c.profitPerDay)+'</td><td>'+money(c.profit)+'</td><td><b>'+c.verdict+'</b></td><td><button class="b s" data-chk="'+c.n+'">Check</button></td></tr>'});
-  $('k_out').innerHTML=rows.length?h:'<tr><td class="mut">Enter at least one load above.</td></tr>'}
-function renderCompare(){$('k_diesel').value=S().diesel;renderCompareIn();renderCompareOut()}
-$('k_in').addEventListener('input',function(e){var n=e.target.getAttribute('data-n');if(n==null)return;DB.compare[n][e.target.getAttribute('data-f')]=e.target.value;save();renderCompareOut()});
-$('k_diesel').addEventListener('input',function(){DB.settings.diesel=num(this.value);save();renderCompareOut()});
-$('k_out').addEventListener('click',function(e){var s=e.target.getAttribute('data-s');if(s){sortKey=s;renderCompareOut();return}
-  var n=e.target.getAttribute('data-chk');if(n==null)return;var r=DB.compare[n];
-  $('c_pay').value=r.pay;$('c_loaded').value=r.loaded;$('c_dead').value=r.dead;$('c_weight').value=r.weight;$('c_terrain').value=r.terrain;$('c_diesel').value=S().diesel;
-  renderCheck();showTab('check')});
-/* ======================= 3. QUOTE ======================= */
+$('c_save').onclick=function(){var i=cIn();if(num(i.loaded)+num(i.dead)<=0){toast('Enter miles first');return}
+  fillTracker({status:'Booked',carrier:i.driver,equip:ctx().equip,origin:i.origin,dest:i.dest,pu:i.pu,del:i.del,loaded:num(i.loaded),dead:num(i.dead),gross:num(i.pay)+num(i.acc),broker:i.name,mc:i.mc});
+  showTab('tracker');$('t_det').open=true};
+/* ======================= TRACKER ======================= */
+var STATUSES=['Booked','Rate Con Received','Rate Con Signed','Picked Up','Delivered','Invoiced','Paid','Cancelled'];
+var TF=[['loadId','Load ID','text'],['status','Load status','sel'],['carrier','Carrier (driver)','drv'],['equip','Equipment type','text'],['origin','Origin','text'],['dest','Destination','text'],
+ ['pu','Pick up date','date'],['del','Delivery date','date'],['loaded','Loaded miles','number'],['dead','Deadhead miles','number'],['gross','Gross rate ($)','number'],['fee','Dispatcher fee ($, blank = auto)','number'],
+ ['carrierPay','Carrier pay ($, blank = auto)','number'],['broker','Broker name','text'],['mc','MC number','text'],['contact','Broker contact','text'],['notes','Broker notes','text']];
+var editId=null,openDocs=null;
+$('t_form').innerHTML=TF.map(function(f){var k=f[0],id='t_'+k;
+  if(f[2]==='sel')return'<label>'+f[1]+'<select id="'+id+'">'+STATUSES.map(function(x){return'<option>'+x+'</option>'}).join('')+'</select></label>';
+  return'<label>'+f[1]+'<input id="'+id+'"'+(f[2]==='number'?' type="number" inputmode="decimal" step="any"':f[2]==='date'?' type="date"':f[2]==='drv'?' list="dl_drv"':'')+'></label>'}).join('');
+function tForm(){var o={};TF.forEach(function(f){o[f[0]]=$('t_'+f[0]).value});return o}
+function fillTracker(o){editId=o.id||null;TF.forEach(function(f){var v=o[f[0]];$('t_'+f[0]).value=v==null?(f[0]==='status'?'Booked':''):v});
+  var b=findBroker(o.mc,o.broker);if(b&&!o.notes)$('t_notes').value=b.notes||'';
+  if(!o.equip)$('t_equip').value=ctx().equip;$('t_title').textContent=editId?'Editing load':'Add a load to the tracker';calcPreview()}
+function calcPreview(){var f=tForm(),g=num(f.gross),tot=num(f.loaded)+num(f.dead),fee=f.fee!==''?num(f.fee):g*(S().dispPct||0)/100;
+  $('t_calc').textContent=tot>0&&g>0?'Rate per total mile: '+money(g/tot,2)+' · Dispatcher fee: '+money(fee,2)+' · Carrier pay: '+money(f.carrierPay!==''?num(f.carrierPay):g-fee,2):''}
+$('t_form').addEventListener('input',calcPreview);
+$('t_cancel').onclick=function(){fillTracker({})};
+$('t_fill').onclick=function(){var p=parseRateCon($('t_paste').value);if(!$('t_paste').value.trim()){toast('Paste rate con text first');return}
+  var cur=tForm(),set=function(k,v){if(v&&!cur[k]){$('t_'+k).value=v}};
+  set('loadId',p.loadId);set('origin',p.origin);set('dest',p.dest);set('pu',p.pu);set('del',p.del);set('gross',p.pay||'');set('broker',p.broker);set('mc',p.mc);set('contact',[p.phone,p.email].filter(Boolean).join(' / '));
+  if($('t_status').value==='Booked')$('t_status').value='Rate Con Received';calcPreview();toast('Filled what I could find. Check each field.')};
+$('t_save').onclick=function(){var f=tForm();if(!f.origin&&!f.dest&&!f.loadId&&!f.broker){toast('Enter at least a lane or load ID');return}
+  var g=num(f.gross),fee=f.fee!==''?num(f.fee):Math.round(g*(S().dispPct||0))/100,cp=f.carrierPay!==''?num(f.carrierPay):g-fee;
+  var c=calcLoad(S(),{pay:g,loaded:f.loaded,dead:f.dead,weight:ctx().weight,terrain:'Flat',diesel:S().diesel,pu:f.pu,del:f.del});
+  var l={id:editId||uid(),loadId:f.loadId,status:f.status,carrier:f.carrier,equip:f.equip,origin:f.origin.trim(),dest:f.dest.trim(),pu:f.pu,del:f.del,loaded:num(f.loaded),dead:num(f.dead),gross:g,fee:fee,carrierPay:cp,broker:f.broker,mc:f.mc.trim(),contact:f.contact,notes:f.notes,fuel:c.fuelCost,profit:c.profit-c.dispatcherFee+fee,paidDate:'',totalMiles:num(f.loaded)+num(f.dead)};
+  if(editId){var old=DB.loads.filter(function(x){return x.id===editId})[0];if(old){l.paidDate=old.paidDate||'';DB.loads[DB.loads.indexOf(old)]=l}}else DB.loads.push(l);
+  if(l.status==='Paid'&&!l.paidDate)l.paidDate=today();
+  var b=ensureBroker({name:l.broker,mc:l.mc});if(b&&f.notes&&!b.notes)b.notes=f.notes;
+  save();fillTracker({});renderTracker();toast('Saved')};
+function slow(){var m={};DB.loads.forEach(function(l){var a=dayNum(l.del||l.pu),b=dayNum(l.paidDate);if(a!==null&&b!==null)(m[l.broker]=m[l.broker]||[]).push(b-a)});
+  var o={};Object.keys(m).forEach(function(k){var a=m[k];if(a.reduce(function(x,y){return x+y},0)/a.length>30)o[k]=1});return o}
+function laneKey(l){return(l.origin||'').toLowerCase()+'>'+(l.dest||'').toLowerCase()}
+function repeatLane(l){if(!l.origin||!l.dest)return false;var t=dayNum(today()),k=laneKey(l);
+  return DB.loads.filter(function(x){var d=dayNum(x.pu||x.del);return laneKey(x)===k&&d!==null&&Math.abs(t-d)<=60}).length>=2}
+function rowArr(l){var tot=(l.loaded||0)+(l.dead||0);return[l.loadId,l.status,l.carrier,l.equip,l.origin,l.dest,l.pu,l.del,l.loaded,l.dead,l.gross,tot?(l.gross/tot).toFixed(2):'',l.fee,l.carrierPay,l.broker,l.mc,l.contact,l.notes]}
+var SHEET_HDR=['Load ID','Load Status','Carrier','Equipment Type','Origin','Destination','Pick Up Date','Delivery Date','Loaded Miles','Deadhead Miles','Gross Rate','Rate Per Mile','Dispatcher Fee','Carrier Pay','Broker Name','MC Number','Broker Contact','Broker Notes'];
+function tsv(rows){return rows.map(function(r){return r.map(function(c){return String(c==null?'':c).replace(/[\t\r\n]+/g,' ')}).join('\t')}).join('\n')}
+function docsFor(l){var ym=(l.pu||l.del||today()).slice(0,7),id=slug(l.loadId||'LOAD'),br=slug(l.broker),base=(l.pu||today())+'_'+id+'_'+br;
+  return{folder:'Loads/'+slug(l.carrier||'Carrier')+'/'+ym+'/'+id+'_'+br+'/',files:[base+'_RateCon_SIGNED.pdf',base+'_BOL_PICKUP.pdf',base+'_BOL_DELIVERY.pdf']}}
+function renderTracker(){
+  var dl=drivers();$('dl_drv').innerHTML=dl.map(function(d){return'<option value="'+esc(d)+'">'}).join('');
+  var cur=$('t_filter').value||'Active';$('t_filter').innerHTML=['Active','All'].concat(STATUSES).map(function(x){return'<option'+(x===cur?' selected':'')+'>'+x+'</option>'}).join('');
+  var f=$('t_filter').value,sl=slow();
+  var rows=DB.loads.filter(function(l){return f==='All'||(f==='Active'?['Paid','Cancelled'].indexOf(l.status)<0:l.status===f)}).sort(function(a,b){return(a.pu||a.del||'')<(b.pu||b.del||'')?1:-1});
+  var h='<tr><th>Load</th><th>Status</th><th>Driver</th><th>Lane</th><th>Pick up</th><th>Gross</th><th>$/mi</th><th>Carrier pay</th><th>Broker</th><th></th></tr>';
+  rows.forEach(function(l){var tot=(l.loaded||0)+(l.dead||0);
+    h+='<tr><td>'+esc(l.loadId||'—')+'</td><td><select data-st="'+l.id+'">'+STATUSES.map(function(x){return'<option'+(x===l.status?' selected':'')+'>'+x+'</option>'}).join('')+'</select></td><td>'+pill(l.carrier)+'</td>'+
+     '<td>'+esc(l.origin)+' → '+esc(l.dest)+(repeatLane(l)?'<br><b class="ok">Pitch a standing rate</b>':'')+'</td><td>'+esc(l.pu)+'</td><td>'+money(l.gross)+'</td><td>'+(tot?money(l.gross/tot,2):'')+'</td><td>'+money(l.carrierPay)+'</td>'+
+     '<td'+(sl[l.broker]?' class="slow"':'')+'>'+esc(l.broker)+(sl[l.broker]?' ⚠ slow pay':'')+'</td>'+
+     '<td><button class="b sm s" data-ta="edit" data-id="'+l.id+'">Edit</button><button class="b sm s" data-ta="copy" data-id="'+l.id+'">Copy row</button><button class="b sm s" data-ta="docs" data-id="'+l.id+'">File names</button>'+
+     (confirmDel===l.id?'<button class="b sm d" data-ta="del2" data-id="'+l.id+'">Confirm delete</button><button class="b sm s" data-ta="cancel">Cancel</button>':'<button class="b sm s" data-ta="del" data-id="'+l.id+'">Delete</button>')+'</td></tr>';
+    if(openDocs===l.id){var d=docsFor(l);h+='<tr><td colspan="10"><b>Save in:</b> '+esc(d.folder)+' <button class="b sm s" data-cp="'+esc(d.folder)+'">Copy</button><br>'+d.files.map(function(x){return esc(x)+' <button class="b sm s" data-cp="'+esc(x)+'">Copy</button>'}).join('<br>')+'</td></tr>'}});
+  $('t_tbl').innerHTML=DB.loads.length?h:'<tr><td class="mut">No loads yet. Use Book on a search result, or add one above.</td></tr>'}
+var confirmDel=null;
+$('t_filter').onchange=renderTracker;
+$('t_tbl').addEventListener('change',function(e){var id=e.target.getAttribute('data-st');if(!id)return;DB.loads.forEach(function(l){if(l.id===id){l.status=e.target.value;if(l.status==='Paid'&&!l.paidDate)l.paidDate=today();if(l.status!=='Paid')l.paidDate=''}});save();renderTracker()});
+$('t_tbl').addEventListener('click',function(e){var a=e.target.getAttribute('data-ta'),id=e.target.getAttribute('data-id'),cp=e.target.getAttribute('data-cp');
+  if(cp){copy(cp);return}if(!a)return;var l=DB.loads.filter(function(x){return x.id===id})[0];
+  if(a==='edit'&&l){fillTracker(l);$('t_det').open=true;window.scrollTo(0,0);return}
+  if(a==='copy'&&l){copy(tsv([rowArr(l)]));return}
+  if(a==='docs'){openDocs=openDocs===id?null:id}
+  else if(a==='del')confirmDel=id;else if(a==='cancel')confirmDel=null;
+  else if(a==='del2'){DB.loads=DB.loads.filter(function(x){return x.id!==id});confirmDel=null;save()}
+  renderTracker()});
+$('t_copyall').onclick=function(){copy(tsv([SHEET_HDR].concat(DB.loads.map(rowArr))))};
+function csv(rows){return rows.map(function(r){return r.map(function(c){c=String(c==null?'':c);return/[",\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(',')}).join('\n')}
+$('t_csv').onclick=function(){download('load-tracker-'+today()+'.csv',csv([SHEET_HDR].concat(DB.loads.map(rowArr))),'text/csv')};
+/* ======================= BROKERS ======================= */
+var bEdit=null,bConfirm=null;
+var BF=['name','type','mc','phone','email','factor','rating','lanes','last','next','notes'];
+function editBroker(id){var b=DB.brokers.filter(function(x){return x.id===id})[0];bEdit=b?b.id:null;
+  BF.forEach(function(f){$('b_'+f).value=b?(b[f]||''):(f==='type'?'Broker':'')});$('b_title').textContent=b?'Editing '+b.name:'Add a broker or customer';linkBroker()}
+function linkBroker(){var mc=$('b_mc').value.trim(),h='';
+  if(mc){h='<a class="b s sm" target="_blank" rel="noopener" href="'+esc(safeUrl(mc))+'">Check MC '+esc(mc)+' on FMCSA SAFER</a>';
+    var fu=factorUrl(mc);h+=fu?'<a class="b s sm" target="_blank" rel="noopener" href="'+esc(fu)+'">Check with '+esc(S().factorName||'factoring company')+'</a>':'<span class="mut"> Add your factoring company’s broker-check link in Settings to get a one-click factoring check here.</span>'}
+  else h='Enter an MC number for vetting links.';$('b_links').innerHTML=h}
+$('b_mc').addEventListener('input',linkBroker);
+$('b_new').onclick=function(){editBroker(null)};
+$('b_save').onclick=function(){var o={};BF.forEach(function(f){o[f]=$('b_'+f).value});o.mc=o.mc.trim();if(!o.name&&!o.mc){toast('Enter a name or MC');return}
+  if(bEdit){var b=DB.brokers.filter(function(x){return x.id===bEdit})[0];Object.assign(b,o)}else{o.id=uid();DB.brokers.push(o);bEdit=o.id}
+  save();renderBrokers();toast('Saved')};
+$('b_find').addEventListener('input',renderBrokers);
+function renderBrokers(){linkBroker();var sl=slow(),t=today(),q=$('b_find').value.toLowerCase();
+  var due=DB.brokers.filter(function(c){return c.next&&c.next<=t});
+  $('b_follow').innerHTML=due.length?due.map(function(c){return'<div>• <b>'+esc(c.name)+'</b> '+esc(c.phone)+' (due '+esc(c.next)+') <button class="b sm s" data-be="'+c.id+'">Open</button></div>'}).join(''):'<span class="mut">Nobody due today.</span>';
+  var h='<tr><th>Name</th><th>Type</th><th>MC</th><th>Contact</th><th>Factoring</th><th>History</th><th>Notes</th><th></th></tr>';
+  DB.brokers.filter(function(b){return!q||(b.name+' '+b.mc).toLowerCase().indexOf(q)>=0}).forEach(function(b){
+    h+='<tr><td'+(sl[b.name]?' class="slow"':'')+'>'+esc(b.name)+(sl[b.name]?' ⚠ slow pay':'')+'</td><td>'+esc(b.type)+'</td><td>'+esc(b.mc)+'</td><td>'+esc(b.phone)+'<br>'+esc(b.email)+'</td>'+
+     '<td>'+(b.factor==='approved'?'<span class="pill p-Take">approved</span>':b.factor==='declined'?'<span class="pill p-Pass">not approved</span>':'<span class="pill p-No">unchecked</span>')+'</td>'+
+     '<td>'+(b.rating==='good'?'<span class="pill p-Take">good</span>':b.rating==='bad'?'<span class="pill p-Pass">bad</span>':'')+'</td><td>'+esc(b.notes)+'</td>'+
+     '<td><button class="b sm s" data-be="'+b.id+'">Edit</button>'+(bConfirm===b.id?'<button class="b sm d" data-bd2="'+b.id+'">Confirm</button><button class="b sm s" data-bc="1">Cancel</button>':'<button class="b sm s" data-bd="'+b.id+'">Delete</button>')+'</td></tr>'});
+  $('b_tbl').innerHTML=DB.brokers.length?h:'<tr><td class="mut">No brokers yet. They are added when you Vet or Book a load.</td></tr>'}
+$('t-brokers').addEventListener('click',function(e){var g=function(k){return e.target.getAttribute(k)};
+  if(g('data-be')){editBroker(g('data-be'));window.scrollTo(0,0);return}
+  if(g('data-bd')){bConfirm=g('data-bd')}else if(g('data-bc')){bConfirm=null}
+  else if(g('data-bd2')){DB.brokers=DB.brokers.filter(function(b){return b.id!==g('data-bd2')});bConfirm=null;save()}else return;renderBrokers()});
+/* ======================= QUOTE ======================= */
 var QF=['ship','contact','origin','dest','miles','terrain','weight','rate','base','diesel','acc','terms','equip'];
 var quoteText='';
 function renderQuote(){
@@ -259,81 +504,53 @@ function renderQuote(){
    rows.map(function(r){return r[0]+': '+r[1]}).join('\n')+'\nValid through '+exp+'. Terms: '+$('q_terms').value+'.'+(s.whyUs?'\n'+s.whyUs:'')}
 QF.forEach(function(f){$('q_'+f).addEventListener('input',renderQuote);$('q_'+f).addEventListener('change',renderQuote)});
 $('q_copy').onclick=function(){copy(quoteText)};$('q_print').onclick=function(){window.print()};
-/* ======================= 4. LOG & CONTACTS ======================= */
-var confirmDel=null;
-function lane(l){return(l.origin||'').toLowerCase()+'>'+(l.dest||'').toLowerCase()}
-function daysToPay(l){var a=dayNum(l.date),b=dayNum(l.paidDate);return a!==null&&b!==null?b-a:null}
-function slowPayers(){var m={};DB.loads.forEach(function(l){var d=daysToPay(l);if(d!==null){(m[l.customer]=m[l.customer]||[]).push(d)}});
-  var o={};Object.keys(m).forEach(function(k){var a=m[k];if(a.reduce(function(x,y){return x+y},0)/a.length>30)o[k]=1});return o}
-function repeatLane(l){if(!l.origin||!l.dest)return false;var t=dayNum(today()),k=lane(l);
-  return DB.loads.filter(function(x){var d=dayNum(x.date);return lane(x)===k&&d!==null&&t-d<=60&&t-d>=-60}).length>=2}
-function renderLog(){
-  var slow=slowPayers(),h='<tr><th>Date</th><th>Customer</th><th>Lane</th><th>Pay</th><th>Miles</th><th>$/mi</th><th>Profit</th><th>Paid</th><th>Days</th><th></th></tr>';
-  DB.loads.slice().sort(function(a,b){return a.date<b.date?1:-1}).forEach(function(l){var d=daysToPay(l);
-   h+='<tr><td>'+esc(l.date)+'</td><td'+(slow[l.customer]?' class="slow"':'')+'>'+esc(l.customer)+(slow[l.customer]?' ⚠ slow pay':'')+(repeatLane(l)?'<br><b class="ok">Pitch a standing rate</b>':'')+'</td>'+
-   '<td>'+esc(l.origin)+(l.origin||l.dest?' → ':'')+esc(l.dest)+'</td><td>'+money(l.pay+(l.acc||0))+'</td><td>'+l.totalMiles+'</td><td>'+money((l.pay+(l.acc||0))/l.totalMiles,2)+'</td><td>'+money(l.profit)+'</td>'+
-   '<td>'+(l.paidDate?esc(l.paidDate):'<button class="b s" data-paid="'+l.id+'">Mark paid</button>')+'</td><td>'+(d===null?'':d)+'</td>'+
-   '<td>'+(confirmDel===l.id?'<button class="b d" data-del2="'+l.id+'">Confirm delete</button><button class="b s" data-cancel="1">Cancel</button>':'<button class="b s" data-del="'+l.id+'">Delete</button>')+'</td></tr>'});
-  $('l_tbl').innerHTML=DB.loads.length?h:'<tr><td class="mut">No loads logged yet. Use “Save to log” on the Check tab.</td></tr>';
-  var t=today(),due=DB.contacts.filter(function(c){return c.next&&c.next<=t});
-  $('l_follow').innerHTML=due.length?due.map(function(c){return'<div>• <b>'+esc(c.name)+'</b> '+esc(c.company)+' — '+esc(c.phone)+' (due '+esc(c.next)+')</div>'}).join(''):'<span class="mut">Nobody due today.</span>';
-  var ch='<tr><th>Name</th><th>Company</th><th>Type</th><th>Contact</th><th>Lanes / notes</th><th>Last</th><th>Next</th><th></th></tr>';
-  DB.contacts.forEach(function(c){ch+='<tr><td>'+esc(c.name)+'</td><td'+(slow[c.company]?' class="slow"':'')+'>'+esc(c.company)+(slow[c.company]?' ⚠ slow pay':'')+'</td><td>'+esc(c.type)+'</td><td>'+esc(c.phone)+'<br>'+esc(c.email)+'</td><td>'+esc(c.lanes)+'<br>'+esc(c.notes)+'</td><td>'+esc(c.last)+'</td><td>'+esc(c.next)+'</td>'+
-   '<td>'+(confirmDel===c.id?'<button class="b d" data-cdel2="'+c.id+'">Confirm</button><button class="b s" data-cancel="1">Cancel</button>':'<button class="b s" data-cdel="'+c.id+'">Delete</button>')+'</td></tr>'});
-  $('n_tbl').innerHTML=DB.contacts.length?ch:''}
-$('t-log').addEventListener('click',function(e){var a=e.target,g=function(k){return a.getAttribute(k)};
-  if(g('data-paid')){DB.loads.forEach(function(l){if(l.id===g('data-paid'))l.paidDate=today()})}
-  else if(g('data-del')){confirmDel=g('data-del')}else if(g('data-cdel')){confirmDel=g('data-cdel')}
-  else if(g('data-cancel')){confirmDel=null}
-  else if(g('data-del2')){DB.loads=DB.loads.filter(function(l){return l.id!==g('data-del2')});confirmDel=null}
-  else if(g('data-cdel2')){DB.contacts=DB.contacts.filter(function(c){return c.id!==g('data-cdel2')});confirmDel=null}
-  else return;save();renderLog()});
-$('n_add').onclick=function(){var c={id:uid(),name:$('n_name').value,company:$('n_co').value,type:$('n_type').value,phone:$('n_phone').value,email:$('n_email').value,lanes:$('n_lanes').value,notes:$('n_notes').value,last:$('n_last').value,next:$('n_next').value};
-  if(!c.name&&!c.company){toast('Enter a name or company');return}DB.contacts.push(c);save();['name','co','phone','email','lanes','notes','last','next'].forEach(function(f){$('n_'+f).value=''});renderLog()};
-/* ======================= 5. THIS WEEK ======================= */
+/* ======================= WEEK ======================= */
 function renderWeek(){
   var t=dayNum(today()),dow=(new Date().getDay()+6)%7,start=t-dow;
-  var wk=DB.loads.filter(function(l){var d=dayNum(l.date);return d!==null&&d>=start&&d<=t+7});
+  var wk=DB.loads.filter(function(l){var d=dayNum(l.pu||l.del);return l.status!=='Cancelled'&&d!==null&&d>=start&&d<=t+7});
   var sum=function(k){return wk.reduce(function(a,l){return a+(l[k]||0)},0)};
-  var gross=sum('pay')+sum('acc'),miles=sum('totalMiles'),dead=sum('dead');
-  var owed=DB.loads.filter(function(l){return !l.paidDate}).reduce(function(a,l){return a+l.pay+(l.acc||0)},0);
+  var gross=sum('gross'),miles=sum('loaded')+sum('dead'),dead=sum('dead');
+  var owed=DB.loads.filter(function(l){return l.status==='Delivered'||l.status==='Invoiced'}).reduce(function(a,l){return a+(l.gross||0)},0);
   var cards=[['Loads this week',wk.length],['Gross',money(gross)],['Total miles',Math.round(miles).toLocaleString()],['Avg $/total mi',miles?money(gross/miles,2):'—'],
-   ['Deadhead %',miles?(dead/miles*100).toFixed(0)+'%':'—'],['Fuel % of gross',gross?(sum('fuel')/gross*100).toFixed(0)+'%':'—'],['Est. profit',money(sum('profit'))],['Money owed',money(owed)]];
+   ['Deadhead %',miles?(dead/miles*100).toFixed(0)+'%':'—'],['Fuel % of gross',gross?(sum('fuel')/gross*100).toFixed(0)+'%':'—'],['Dispatcher fees',money(sum('fee'))],['Carrier pay',money(sum('carrierPay'))],['Est. profit',money(sum('profit'))],['Money owed',money(owed)]];
   $('w_cards').innerHTML=cards.map(function(c){return'<div class="card" style="margin:0"><div class="mut">'+c[0]+'</div><div class="stat">'+c[1]+'</div></div>'}).join('');
-  var last=DB.loads.slice().sort(function(a,b){return a.date<b.date?-1:1}).slice(-10);
+  var last=DB.loads.filter(function(l){return(l.loaded||0)+(l.dead||0)>0&&l.status!=='Cancelled'}).sort(function(a,b){return(a.pu||a.del||'')<(b.pu||b.del||'')?-1:1}).slice(-10);
   if(!last.length){$('w_chart').innerHTML='<span class="mut">No loads yet.</span>';return}
-  var s=S(),W=600,H=220,pl=40,pb=24,mx=Math.max(s.target*1.3,Math.max.apply(null,last.map(function(l){return(l.pay+(l.acc||0))/l.totalMiles}))*1.1);
+  var rt=function(l){return l.gross/((l.loaded||0)+(l.dead||0))};
+  var s=S(),W=600,H=220,pl=40,pb=24,mx=Math.max(s.target*1.3,Math.max.apply(null,last.map(rt))*1.1);
   var y=function(v){return H-pb-(v/mx)*(H-pb-10)},bw=(W-pl)/last.length,svg='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto" role="img" aria-label="Rate per total mile, last 10 loads">';
-  last.forEach(function(l,k){var v=(l.pay+(l.acc||0))/l.totalMiles,col=v>=s.target?'#2e9e55':v>=s.floor?'#d49a1a':'#d0453d';
+  last.forEach(function(l,k){var v=rt(l),col=v>=s.target?'#2e9e55':v>=s.floor?'#d49a1a':'#d0453d';
     svg+='<rect x="'+(pl+k*bw+4)+'" y="'+y(v)+'" width="'+(bw-8)+'" height="'+(H-pb-y(v))+'" fill="'+col+'"/><text x="'+(pl+k*bw+bw/2)+'" y="'+(y(v)-3)+'" font-size="11" text-anchor="middle" fill="currentColor">'+v.toFixed(2)+'</text>'});
   svg+='<line x1="'+pl+'" x2="'+W+'" y1="'+y(s.target)+'" y2="'+y(s.target)+'" stroke="#2e9e55" stroke-dasharray="5"/><text x="2" y="'+(y(s.target)+4)+'" font-size="11" fill="currentColor">Target</text>'+
    '<line x1="'+pl+'" x2="'+W+'" y1="'+y(s.floor)+'" y2="'+y(s.floor)+'" stroke="#d0453d" stroke-dasharray="5"/><text x="2" y="'+(y(s.floor)+4)+'" font-size="11" fill="currentColor">Floor</text>'+
    '<line x1="'+pl+'" x2="'+W+'" y1="'+(H-pb)+'" y2="'+(H-pb)+'" stroke="currentColor"/></svg>';
   $('w_chart').innerHTML=svg}
-/* ======================= 6. SETTINGS ======================= */
-var SF=[['mpgEmpty','Base MPG empty'],['mpgLoaded','Base MPG loaded (at ref. weight)'],['refWeight','Reference load weight (lb)'],['tFlat','Terrain × Flat'],['tRolling','Terrain × Rolling'],['tMountain','Terrain × Mountain'],
+/* ======================= SETTINGS ======================= */
+var SF=[['equipment','Equipment (for emails)'],['weight','Typical load weight (lb)'],['floor','Floor $/total mile (below = Pass)'],['target','Target $/total mile'],['dispPct','Dispatcher fee % (0 if you keep it all in-house)'],
+ ['drivers','Drivers / carriers (comma separated)'],['mpgEmpty','Base MPG empty'],['mpgLoaded','Base MPG loaded (at ref. weight)'],['refWeight','Reference load weight (lb)'],['tFlat','Terrain × Flat'],['tRolling','Terrain × Rolling'],['tMountain','Terrain × Mountain'],
  ['lossPer1000','MPG loss per 1,000 lb over ref.'],['varCost','Variable cost per mile ($)'],['fixedDay','Fixed cost per day ($)'],['factPct','Factoring %'],['factFee','Fee per transfer ($)'],
- ['floor','Floor $/total mile'],['target','Target $/total mile'],['gvwr','Truck+trailer GVWR (lb)'],['emptyWt','Truck+trailer empty weight (lb)'],['cdl','CDL holder (Yes/No)'],['fscBase','Fuel surcharge base ($/gal)'],
- ['company','Company name'],['mc','MC #'],['dot','DOT #'],['phone','Phone'],['whyUs','“Why us” line']];
+ ['gvwr','Truck+trailer GVWR (lb)'],['emptyWt','Truck+trailer empty weight (lb)'],['cdl','CDL holder (Yes/No)'],['fscBase','Fuel surcharge base ($/gal)'],
+ ['factorName','Factoring company name'],['factorUrl','Factoring broker-check link (put {mc} where the MC number goes)'],
+ ['signoff','Your name (email sign-off)'],['company','Company name'],['mc','MC #'],['dot','DOT #'],['phone','Phone'],['whyUs','“Why us” line']];
 function renderSettings(){$('s_form').innerHTML=SF.map(function(f){var v=S()[f[0]],txt=typeof DEFAULTS[f[0]]==='string';
   return'<label>'+f[1]+(f[0]==='cdl'?'<select data-k="cdl"><option'+(v==='No'?' selected':'')+'>No</option><option'+(v==='Yes'?' selected':'')+'>Yes</option></select>':'<input data-k="'+f[0]+'" '+(txt?'':'type="number" step="any" inputmode="decimal" ')+'value="'+esc(v)+'">')+'</label>'}).join('')}
 $('s_form').addEventListener('input',function(e){var k=e.target.getAttribute('data-k');if(!k)return;
   DB.settings[k]=typeof DEFAULTS[k]==='string'?e.target.value:(e.target.value===''?DEFAULTS[k]:num(e.target.value));save();renderCheck();renderQuote()});
-function csv(rows){return rows.map(function(r){return r.map(function(c){c=String(c==null?'':c);return/[",\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(',')}).join('\n')}
 $('s_exj').onclick=function(){download('hotshotDesk-'+today()+'.json',JSON.stringify(DB,null,1),'application/json')};
 $('s_imp').onclick=function(){$('s_file').click()};
-$('s_file').onchange=function(){var f=this.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){try{var d=JSON.parse(rd.result);
-  if(!d||typeof d!=='object'||!Array.isArray(d.loads||[]))throw 0;DB.settings=Object.assign({},DEFAULTS,d.settings||{});DB.loads=d.loads||[];DB.contacts=d.contacts||[];DB.compare=d.compare||[];save();init();toast('Imported')}catch(e){toast('Invalid JSON file')}};rd.readAsText(f);this.value=''};
-$('s_exc1').onclick=function(){var rows=[['Account Name','Type','Phone','Email','Description','Contact Name','Lanes','Last Contacted','Next Follow-up']];
-  DB.contacts.forEach(function(c){rows.push([c.company||c.name,c.type,c.phone,c.email,c.notes,c.name,c.lanes,c.last,c.next])});download('contacts.csv',csv(rows),'text/csv')};
-$('s_exc2').onclick=function(){var rows=[['Opportunity Name','Amount','Close Date','Stage','Customer','Origin','Destination','Total Miles','Rate Per Total Mile','Profit','Paid Date','Days To Pay']];
-  DB.loads.forEach(function(l){var amt=l.pay+(l.acc||0),d=daysToPay(l);rows.push([l.customer+' '+l.origin+' > '+l.dest,amt,l.date,'Closed Won',l.customer,l.origin,l.dest,l.totalMiles,(amt/l.totalMiles).toFixed(2),l.profit.toFixed(2),l.paidDate,d===null?'':d])});download('loads.csv',csv(rows),'text/csv')};
+$('s_file').onchange=function(){var f=this.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){try{var d=migrate(JSON.parse(rd.result));
+  if(!d||typeof d!=='object')throw 0;DB.settings=Object.assign({},DEFAULTS,d.settings||{});DB.loads=d.loads||[];DB.brokers=d.brokers||[];DB.search=d.search||[];save();init();toast('Imported')}catch(e){toast('Invalid JSON file')}};rd.readAsText(f);this.value=''};
+$('s_exc1').onclick=function(){var rows=[['Account Name','Type','MC Number','Phone','Email','Description','Factoring','Rating','Lanes','Last Contacted','Next Follow-up']];
+  DB.brokers.forEach(function(b){rows.push([b.name,b.type,b.mc,b.phone,b.email,b.notes,b.factor,b.rating,b.lanes,b.last,b.next])});download('brokers.csv',csv(rows),'text/csv')};
+$('s_exc2').onclick=function(){var rows=[['Opportunity Name','Amount','Close Date','Stage','Customer','Origin','Destination','Total Miles','Rate Per Total Mile','Dispatcher Fee','Carrier Pay','Paid Date']];
+  DB.loads.forEach(function(l){var tot=(l.loaded||0)+(l.dead||0);rows.push([l.broker+' '+l.origin+' > '+l.dest,l.gross,l.del||l.pu,l.status==='Paid'?'Closed Won':l.status,l.broker,l.origin,l.dest,tot,tot?(l.gross/tot).toFixed(2):'',l.fee,l.carrierPay,l.paidDate])});download('loads.csv',csv(rows),'text/csv')};
 $('s_reset').onclick=function(){if(this.getAttribute('data-c')){DB.settings=Object.assign({},DEFAULTS);save();renderSettings();this.textContent='Reset settings to defaults';this.removeAttribute('data-c')}else{this.setAttribute('data-c',1);this.textContent='Tap again to confirm'}};
 /* ======================= TODO ======================= */
-// TODO: load board import (DAT / Truckstop APIs require approval; paste or type load details for now)
+// TODO: direct load board import (DAT / Truckstop APIs need partner approval; paste-in parsing is used instead)
+// TODO: Gmail labels + rate con / BOL PDF signing (needs a PDF library and Google OAuth; out of scope for a no-dependency single file)
 /* ======================= INIT ======================= */
-function init(){var s=S();$('c_diesel').value=s.diesel;$('q_rate').value=s.target;$('q_base').value=s.fscBase;$('q_diesel').value=s.diesel;
-  renderSettings();renderCheck();renderQuote();showTab(DB.ui.tab||'check')}
+function init(){var s=S();$('c_diesel').value=s.diesel;$('c_weight').value=$('c_weight').value||'';$('q_rate').value=s.target;$('q_base').value=s.fscBase;$('q_diesel').value=s.diesel;
+  renderSettings();renderCheck();renderQuote();fillTracker({});showTab(DB.ui.tab||'search')}
 load();init();
 </script>
 </body>
