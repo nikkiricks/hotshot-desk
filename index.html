@@ -116,7 +116,7 @@ details summary{cursor:pointer;font-weight:700;padding:6px 0}
 <button class="b s" id="t_copyall">Copy all rows for Google Sheets</button>
 <button class="b s" id="t_csv">Export CSV</button>
 <div class="mut">Same columns as your Google Sheet. Paste the copied rows into the first empty row. Click “Copy row” on one load to add just that one.</div>
-<div class="card" id="t_syncbar"><h3>Google Sheet</h3><label>Paste her Google Sheet link here<input id="t_url" placeholder="https://docs.google.com/spreadsheets/d/..."></label><button class="b sm" id="t_connect">Connect and pull</button> <span id="t_sync" class="mut"></span><br><div class="mut">The sheet must be shared as “Anyone with the link” (Viewer). Optional two-way sync is in Settings.</div>
+<div class="card" id="t_syncbar"><h3>Google Sheet</h3><label>Paste her Google Sheet link here<input id="t_url" placeholder="https://docs.google.com/spreadsheets/d/..."></label><button class="b sm" id="t_connect">Connect and pull</button> <span id="t_sync" class="mut"></span><br><details><summary>What was read from the sheet</summary><pre id="t_debug" style="font-size:12px">Nothing read yet.</pre></details><div class="mut">The sheet must be shared as “Anyone with the link” (Viewer). Optional two-way sync is in Settings.</div>
 <button class="b s sm" id="t_pull">Pull from sheet</button><button class="b sm" id="t_push">Send changes to sheet</button><a class="b s sm" id="t_open" target="_blank" rel="noopener" style="display:none">Open sheet</a></div>
 <div class="scroll"><table id="t_tbl"></table></div></div>
 </section>
@@ -361,7 +361,11 @@ function mapSheet(rows){var best=-1,bestN=0,bestMap=null;
   for(var i=best+1;i<rows.length;i++){var row=rows[i],o={},any=false;
     for(var f in bestMap){var v=String(row[bestMap[f]]==null?'':row[bestMap[f]]).trim();o[f]=v;if(v&&f!=='rpm'&&f!=='fee'&&f!=='carrierPay'&&f!=='status')any=true}
     if(any&&(o.loadId||o.origin||o.dest||o.gross))loads.push(sheetRowToLoad(o))}
-  return{headerRow:best,cols:bestMap,loads:loads}}
+  return{headerRow:best,cols:bestMap,loads:loads,headers:rows[best],sample:rows[best+1]||[]}}
+function colLetter(i){var s='';i++;while(i>0){var m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s}
+function describeMap(m){var used={},out=[];for(var f in m.cols){used[m.cols[f]]=f;var v=m.sample[m.cols[f]];out.push('Column '+colLetter(m.cols[f])+' "'+String(m.headers[m.cols[f]]).trim()+'"  →  '+f+'   first row: '+(v===undefined||v===''?'(empty)':'"'+v+'"'))}
+  var un=[];m.headers.forEach(function(h,i){if(String(h).trim()&&!used[i])un.push(colLetter(i)+' "'+String(h).trim()+'"')});
+  out.push('');out.push('Not matched (ignored): '+(un.join(', ')||'none'));var miss=[];for(var k in SHEET_ALIASES){if(m.cols[k]===undefined)miss.push(k)}out.push('App fields with no column: '+(miss.join(', ')||'none'));return out.join('\n')}
 function sheetPayload(l,sendCalc){var tot=(l.loaded||0)+(l.dead||0),o={'Load ID':l.loadId,'Load Status':l.status,'Carrier':l.carrier,'Equipment Type':l.equip,'Origin':l.origin,'Destination':l.dest,'Pick Up Date':l.pu,'Delivery Date':l.del,
   'Loaded Miles':l.loaded,'Deadhead Miles':l.dead,'Gross Rate':l.gross,'Broker Name':l.broker,'MC Number':l.mc,'Broker Contact':l.contact,'Broker Notes':l.notes};
   if(sendCalc){o['Rate Per Mile']=tot?+(l.gross/tot).toFixed(2):'';o['Dispatcher Fee']=l.fee;o['Carrier Pay']=l.carrierPay}return o}
@@ -578,12 +582,12 @@ function mergeSheetLoads(list){var add=0,upd=0,skipped=0;
   return{add:add,upd:upd,skipped:skipped}}
 function pullSheet(quiet){var ids=sheetCfg();
   if(!ids){if(!quiet)toast('Paste your Google Sheet link in Settings first');return Promise.resolve(false)}
-  var url='https://docs.google.com/spreadsheets/d/'+ids.id+'/gviz/tq?tqx=out:csv'+(ids.gid?'&gid='+ids.gid:'');
+  var base='https://docs.google.com/spreadsheets/d/'+ids.id,g=ids.gid?'&gid='+ids.gid:'';
   $('t_sync').textContent='Pulling from the sheet…';
-  return fetch(url,{credentials:'omit'}).then(function(r){return r.text()}).then(function(t){
-    if(/^\s*</.test(t))throw new Error('private');
+  var get=function(u){return fetch(u,{credentials:'omit'}).then(function(r){return r.text()}).then(function(t){if(/^\s*</.test(t))throw new Error('private');return t})};
+  return get(base+'/export?format=csv'+g).catch(function(){return get(base+'/gviz/tq?tqx=out:csv'+g)}).then(function(t){
     var m=mapSheet(parseCSV(t));if(!m)throw new Error('headers');
-    var res=mergeSheetLoads(m.loads);DB.ui.lastPull=Date.now();save();renderTracker();
+    var res=mergeSheetLoads(m.loads);DB.ui.lastPull=Date.now();save();renderTracker();$('t_debug').textContent=describeMap(m);
     gStatus('Read '+m.loads.length+' loads from the sheet: '+res.add+' new, '+res.upd+' updated'+(res.skipped?', '+res.skipped+' kept (unsent changes)':'')+'.');
     if(!quiet)toast('Pulled from sheet');return true}).catch(function(e){
     var msg=e.message==='headers'?'Could not find the column headers (need at least 3 like Load ID, Origin, Gross Rate). Check that the link points at the right tab.':
